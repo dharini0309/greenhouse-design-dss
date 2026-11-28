@@ -1,0 +1,361 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fan-Pad Cooling System — Greenhouse Designer Smart DSS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#14243A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E6F4F3',
+        'on-primary-container': '#14243A',
+        'secondary': '#263B53',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EBF1F6',
+        'on-secondary-container': '#1C2938',
+        'tertiary': '#924628',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFEDE7',
+        'on-tertiary-container': '#370E00',
+        'sidebar': '#14243A',
+        'on-sidebar': '#FFFFFF',
+        'sidebar-hover': '#263B53',
+        'sidebar-active': '#1B3B4B',
+        'on-sidebar-active': '#FFFFFF',
+        'sidebar-muted': '#CBD5E1',
+        'sidebar-border': '#263B53',
+        'background': '#F4F6F9',
+        'on-background': '#1C2938',
+        'surface': '#F4F6F9',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F8FAFC',
+        'surface-container': '#EEF2F6',
+        'surface-container-high': '#E3E8EF',
+        'on-surface': '#1C2938',
+        'on-surface-variant': '#5A677D',
+        'outline': '#5A677D',
+        'outline-variant': '#E3E8EF',
+        'success': '#047857',
+        'on-success': '#FFFFFF',
+        'success-container': '#D1FAE5',
+        'on-success-container': '#064E3B',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'cyan-accent': '#2DD4BF',
+        'teal-accent': '#159B91',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Mobile Header -->
+    <div class="lg:hidden bg-sidebar text-on-sidebar px-4 py-3 flex items-center justify-between border-b border-sidebar-border">
+      <div class="flex items-center gap-2.5">
+        <span class="w-8 h-8 rounded bg-sidebar-active border border-teal-accent/50 flex items-center justify-center text-teal-accent">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">architecture</span>
+        </span>
+        <div>
+          <div class="font-headline text-title-md text-on-sidebar leading-tight">Greenhouse Designer</div>
+          <div class="font-label text-label-sm text-teal-accent">Smart DSS</div>
+        </div>
+      </div>
+      <button type="button" onclick="document.getElementById(&#39;sidebar-nav&#39;).classList.toggle(&#39;hidden&#39;)" aria-label="Toggle navigation" class="p-2 rounded hover:bg-sidebar-hover text-on-sidebar">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+      </button>
+    </div>
+
+    <!-- Dark Navy Left Sidebar -->
+    <aside id="sidebar-nav" class="hidden lg:flex lg:flex-col w-full lg:w-[260px] bg-sidebar text-on-sidebar border-r border-sidebar-border shrink-0 min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="px-5 py-5 border-b border-sidebar-border flex items-center gap-3">
+        <div class="w-9 h-9 rounded bg-sidebar-active border border-teal-accent/50 flex items-center justify-center text-teal-accent shrink-0">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">architecture</span>
+        </div>
+        <div>
+          <div data-design-text-token="title-lg" class="font-headline text-title-lg text-on-sidebar leading-tight">Greenhouse Designer</div>
+          <div data-design-text-token="label-sm" class="font-label text-label-sm text-teal-accent">Smart DSS v2.4</div>
+        </div>
+      </div>
+
+      <div class="mx-4 mt-4 p-3 rounded bg-sidebar-hover border border-sidebar-border">
+        <div data-design-text-token="label-sm" class="font-label text-label-sm text-sidebar-muted">Active Project</div>
+        <div data-design-text-token="label-md" class="font-label text-label-md text-on-sidebar truncate mt-0.5">Nashik Hydroponic Tomato</div>
+        <div data-design-text-token="mono-sm" class="font-mono text-mono-sm text-cyan-accent mt-1 tabular-nums">20.01°N, 73.79°E • 48×32 m</div>
+      </div>
+
+      <nav class="flex-1 px-3 py-4 flex flex-col gap-1.5" aria-label="Primary Navigation">
+        <a href="../dashboard/Dashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-on-sidebar/85" aria-hidden="true">dashboard</span>
+          <span data-design-text-token="body-md">Dashboard</span>
+        </a>
+        <a href="../new-design/NewGreenhouseDesign.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-on-sidebar/85" aria-hidden="true">add_box</span>
+          <span data-design-text-token="body-md">New Greenhouse Design</span>
+        </a>
+        <a href="../land-location/LandLocation.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-on-sidebar/85" aria-hidden="true">location_on</span>
+          <span data-design-text-token="body-md">Land &amp; Location</span>
+        </a>
+        <a href="../climate-analysis/ClimateAnalysis.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-on-sidebar/85" aria-hidden="true">thermostat</span>
+          <span data-design-text-token="body-md">Climate Analysis</span>
+        </a>
+        <a href="../greenhouse-structure/GreenhouseStructure.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-on-sidebar/85" aria-hidden="true">foundation</span>
+          <span data-design-text-token="body-md">Greenhouse Structure</span>
+        </a>
+        <a href="../fan-pad-cooling/FanPadCoolingSystem.html" class="flex items-center gap-3 px-3 py-2.5 rounded bg-sidebar-active text-on-sidebar-active border-l-2 border-teal-accent font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-on-sidebar" aria-hidden="true">air</span>
+          <span data-design-text-token="label-lg">Fan-Pad Cooling System</span>
+        </a>
+        <a href="../visualization-2d-3d/Visualization2D3D.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-on-sidebar/85" aria-hidden="true">view_in_ar</span>
+          <span data-design-text-token="body-md">2D &amp; 3D Visualization</span>
+        </a>
+        <a href="../engineering-calculations/EngineeringCalculations.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-on-sidebar/85" aria-hidden="true">calculate</span>
+          <span data-design-text-token="body-md">Engineering Calculations</span>
+        </a>
+        <a href="../cost-estimation/CostEstimation.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-on-sidebar/85" aria-hidden="true">payments</span>
+          <span data-design-text-token="body-md">Cost Estimation</span>
+        </a>
+        <a href="../design-history/DesignHistory.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-on-sidebar/85" aria-hidden="true">history</span>
+          <span data-design-text-token="body-md">Design History</span>
+        </a>
+        <a href="../reports-downloads/ReportsDownloads.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-on-sidebar/85" aria-hidden="true">description</span>
+          <span data-design-text-token="body-md">Reports &amp; Downloads</span>
+        </a>
+        <a href="../settings/Settings.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-on-sidebar/85" aria-hidden="true">settings</span>
+          <span data-design-text-token="body-md">Settings</span>
+        </a>
+      </nav>
+
+      <div class="px-5 py-4 border-t border-sidebar-border text-body-sm text-sidebar-muted">
+        <span data-design-text-token="body-sm">Standards: ASABE EP406 • NGMA</span>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 min-w-0 flex flex-col">
+      <header class="bg-surface-container-lowest border-b border-outline-variant px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Fan-Pad Evaporative Cooling System</h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">ASABE EP406 sizing, exhaust fan selection, cellulose pad bank, and hydraulic pump specs</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="px-3 py-1.5 rounded-full bg-surface-container-low border border-outline-variant font-mono text-mono-sm text-on-surface-variant">SI Metric</span>
+          <a href="../new-design/NewGreenhouseDesign.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg shadow-sm hover:bg-secondary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_circle</span>
+            <span data-design-text-token="label-lg">Create New Design</span>
+          </a>
+        </div>
+      </header>
+
+      <div class="p-6 lg:p-8 max-w-[1440px] w-full mx-auto flex flex-col gap-6">
+        <!-- Key Cooling Metrics -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-5 shadow-sm">
+            <div class="font-label text-label-md text-on-surface-variant">Greenhouse Air Volume</div>
+            <div class="font-mono text-display-lg text-on-surface tabular-nums mt-1">8,217.6</div>
+            <div class="font-body text-body-sm text-on-surface-variant">m³ (H_avg = 5.35 m)</div>
+          </article>
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-5 shadow-sm">
+            <div class="font-label text-label-md text-on-surface-variant">Required Airflow (Q)</div>
+            <div class="font-mono text-display-lg text-primary tabular-nums mt-1">276,480</div>
+            <div class="font-body text-body-sm text-on-surface-variant">m³/h (33.6 ACH min)</div>
+          </article>
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-5 shadow-sm">
+            <div class="font-label text-label-md text-on-surface-variant">Exhaust Fans Selected</div>
+            <div class="font-mono text-display-lg text-on-surface tabular-nums mt-1">8 Units</div>
+            <div class="font-body text-body-sm text-on-surface-variant">38,000 m³/h each @ 25 Pa</div>
+          </article>
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-5 shadow-sm">
+            <div class="font-label text-label-md text-on-surface-variant">Expected ΔT Reduction</div>
+            <div class="font-mono text-display-lg text-primary tabular-nums mt-1">-11.6 °C</div>
+            <div class="font-body text-body-sm text-on-surface-variant">38.5 °C → 26.9 °C (82% eff.)</div>
+          </article>
+        </section>
+
+        <!-- Detailed Fan & Pad Engineering Cards -->
+        <section class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-6 shadow-sm flex flex-col gap-4">
+            <div class="flex items-center justify-between">
+              <h2 class="font-headline text-headline-sm text-on-surface">Exhaust Fan Configuration</h2>
+              <span class="px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">East Gable Wall</span>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="p-3 rounded bg-surface-container-low border border-outline-variant">
+                <div class="font-label text-label-sm text-on-surface-variant">Installed Fan Capacity</div>
+                <div class="font-mono text-mono-md text-on-surface tabular-nums mt-0.5">304,000 m³/h</div>
+              </div>
+              <div class="p-3 rounded bg-surface-container-low border border-outline-variant">
+                <div class="font-label text-label-sm text-on-surface-variant">Actual Air Changes/Hr</div>
+                <div class="font-mono text-mono-md text-primary tabular-nums mt-0.5">37.0 ACH</div>
+              </div>
+              <div class="p-3 rounded bg-surface-container-low border border-outline-variant">
+                <div class="font-label text-label-sm text-on-surface-variant">Individual Fan Spec</div>
+                <div class="font-mono text-mono-md text-on-surface tabular-nums mt-0.5">1,380 mm • 1.1 kW</div>
+              </div>
+              <div class="p-3 rounded bg-surface-container-low border border-outline-variant">
+                <div class="font-label text-label-sm text-on-surface-variant">Fan Placement</div>
+                <div class="font-body text-body-md text-on-surface mt-0.5">2 per bay @ 4.0 m c/c</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-6 shadow-sm flex flex-col gap-4">
+            <div class="flex items-center justify-between">
+              <h2 class="font-headline text-headline-sm text-on-surface">Cellulose Cooling Pad &amp; Hydraulics</h2>
+              <span class="px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">West Gable Wall</span>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="p-3 rounded bg-surface-container-low border border-outline-variant">
+                <div class="font-label text-label-sm text-on-surface-variant">Cooling Pad Area</div>
+                <div class="font-mono text-mono-md text-on-surface tabular-nums mt-0.5">54.0 m² (30.0 × 1.8 m)</div>
+              </div>
+              <div class="p-3 rounded bg-surface-container-low border border-outline-variant">
+                <div class="font-label text-label-sm text-on-surface-variant">Pad Thickness &amp; Velocity</div>
+                <div class="font-mono text-mono-md text-primary tabular-nums mt-0.5">150 mm • 1.56 m/s</div>
+              </div>
+              <div class="p-3 rounded bg-surface-container-low border border-outline-variant">
+                <div class="font-label text-label-sm text-on-surface-variant">Water Pump Capacity</div>
+                <div class="font-mono text-mono-md text-on-surface tabular-nums mt-0.5">18,000 L/h • 2.2 kW</div>
+              </div>
+              <div class="p-3 rounded bg-surface-container-low border border-outline-variant">
+                <div class="font-label text-label-sm text-on-surface-variant">Peak Water Requirement</div>
+                <div class="font-mono text-mono-md text-on-surface tabular-nums mt-0.5">1,180 L/h (Evap+Bleed)</div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Formulas & Engineering Basis Table -->
+        <article data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden shadow-sm">
+          <div class="px-6 py-4 border-b border-outline-variant flex items-center justify-between">
+            <h2 class="font-headline text-headline-sm text-on-surface">Engineering Formulas &amp; Assumptions (ASABE EP406)</h2>
+            <span class="font-mono text-mono-sm text-on-surface-variant">Airflow Direction: West Pad → East Fans (48.0 m travel)</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-container-low border-b border-outline-variant">
+                <tr>
+                  <th class="px-6 py-3 font-label text-label-md text-on-surface-variant">Calculation Step</th>
+                  <th class="px-6 py-3 font-label text-label-md text-on-surface-variant">Engineering Formula</th>
+                  <th class="px-6 py-3 font-label text-label-md text-on-surface-variant">Design Assumption</th>
+                  <th class="px-6 py-3 font-label text-label-md text-on-surface-variant text-right">Result</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant">
+                <tr>
+                  <td class="px-6 py-3 font-body text-body-md text-on-surface">Greenhouse Volume (V)</td>
+                  <td class="px-6 py-3 font-mono text-mono-sm text-on-surface-variant">V = L × W × (H_side + H_ridge)/2</td>
+                  <td class="px-6 py-3 font-body text-body-sm text-on-surface-variant">48 × 32 × 5.35 m</td>
+                  <td class="px-6 py-3 font-mono text-mono-md text-on-surface text-right tabular-nums">8,217.6 m³</td>
+                </tr>
+                <tr>
+                  <td class="px-6 py-3 font-body text-body-md text-on-surface">Required Ventilation (Q)</td>
+                  <td class="px-6 py-3 font-mono text-mono-sm text-on-surface-variant">Q = A_floor × 0.05 m³/(s·m²) × 3600</td>
+                  <td class="px-6 py-3 font-body text-body-sm text-on-surface-variant">ASABE summer rate, alt. 584 m</td>
+                  <td class="px-6 py-3 font-mono text-mono-md text-on-surface text-right tabular-nums">276,480 m³/h</td>
+                </tr>
+                <tr>
+                  <td class="px-6 py-3 font-body text-body-md text-on-surface">Pad Face Area (A_pad)</td>
+                  <td class="px-6 py-3 font-mono text-mono-sm text-on-surface-variant">A_pad = Q_installed / v_face</td>
+                  <td class="px-6 py-3 font-body text-body-sm text-on-surface-variant">v_face = 1.56 m/s (150 mm pad)</td>
+                  <td class="px-6 py-3 font-mono text-mono-md text-on-surface text-right tabular-nums">54.0 m²</td>
+                </tr>
+                <tr>
+                  <td class="px-6 py-3 font-body text-body-md text-on-surface">Temperature Drop (ΔT)</td>
+                  <td class="px-6 py-3 font-mono text-mono-sm text-on-surface-variant">ΔT = η × (T_db − T_wb)</td>
+                  <td class="px-6 py-3 font-body text-body-sm text-on-surface-variant">η = 0.82, T_db = 38.5°C, T_wb = 24.4°C</td>
+                  <td class="px-6 py-3 font-mono text-mono-md text-primary text-right tabular-nums">11.56 °C</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </main>
+  </div>
+
+
+</body></html>

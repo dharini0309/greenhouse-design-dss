@@ -1,0 +1,487 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2D &amp; 3D Visualization — Greenhouse Designer Smart DSS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#14243A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E6F4F3',
+        'on-primary-container': '#14243A',
+        'secondary': '#263B53',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EBF1F6',
+        'on-secondary-container': '#1C2938',
+        'tertiary': '#924628',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFEDE7',
+        'on-tertiary-container': '#370E00',
+        'sidebar': '#14243A',
+        'on-sidebar': '#FFFFFF',
+        'sidebar-hover': '#263B53',
+        'sidebar-active': '#1B3B4B',
+        'on-sidebar-active': '#FFFFFF',
+        'sidebar-muted': '#CBD5E1',
+        'sidebar-border': '#263B53',
+        'background': '#F4F6F9',
+        'on-background': '#1C2938',
+        'surface': '#F4F6F9',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F8FAFC',
+        'surface-container': '#EEF2F6',
+        'surface-container-high': '#E3E8EF',
+        'on-surface': '#1C2938',
+        'on-surface-variant': '#5A677D',
+        'outline': '#5A677D',
+        'outline-variant': '#E3E8EF',
+        'success': '#047857',
+        'on-success': '#FFFFFF',
+        'success-container': '#D1FAE5',
+        'on-success-container': '#064E3B',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'cyan-accent': '#2DD4BF',
+        'teal-accent': '#159B91',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Mobile Header -->
+    <div class="lg:hidden bg-sidebar text-on-sidebar px-4 py-3 flex items-center justify-between border-b border-sidebar-border">
+      <div class="flex items-center gap-2.5">
+        <span class="w-8 h-8 rounded bg-sidebar-active border border-teal-accent/50 flex items-center justify-center text-teal-accent">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">architecture</span>
+        </span>
+        <div>
+          <div class="font-headline text-title-md text-on-sidebar leading-tight">Greenhouse Designer</div>
+          <div class="font-label text-label-sm text-teal-accent">Smart DSS</div>
+        </div>
+      </div>
+      <button type="button" onclick="document.getElementById(&#39;sidebar-nav&#39;).classList.toggle(&#39;hidden&#39;)" aria-label="Toggle navigation" class="p-2 rounded hover:bg-sidebar-hover text-on-sidebar">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+      </button>
+    </div>
+
+    <!-- Dark Navy Left Sidebar -->
+    <aside id="sidebar-nav" class="hidden lg:flex lg:flex-col w-full lg:w-[260px] bg-sidebar text-on-sidebar border-r border-sidebar-border shrink-0 min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="px-5 py-5 border-b border-sidebar-border flex items-center gap-3">
+        <div class="w-9 h-9 rounded bg-sidebar-active border border-teal-accent/50 flex items-center justify-center text-teal-accent shrink-0">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">architecture</span>
+        </div>
+        <div>
+          <div data-design-text-token="title-lg" class="font-headline text-title-lg text-on-sidebar leading-tight">Greenhouse Designer</div>
+          <div data-design-text-token="label-sm" class="font-label text-label-sm text-teal-accent">Smart DSS v2.4</div>
+        </div>
+      </div>
+
+      <div class="mx-4 mt-4 p-3 rounded bg-sidebar-hover border border-sidebar-border">
+        <div data-design-text-token="label-sm" class="font-label text-label-sm text-sidebar-muted">Active Project</div>
+        <div data-design-text-token="label-md" class="font-label text-label-md text-on-sidebar truncate mt-0.5">Nashik Hydroponic Tomato</div>
+        <div data-design-text-token="mono-sm" class="font-mono text-mono-sm text-cyan-accent mt-1 tabular-nums">20.01°N, 73.79°E • 48×32 m</div>
+      </div>
+
+      <nav class="flex-1 px-3 py-4 flex flex-col gap-1.5" aria-label="Primary Navigation">
+        <a href="../dashboard/Dashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-on-sidebar/85" aria-hidden="true">dashboard</span>
+          <span data-design-text-token="body-md">Dashboard</span>
+        </a>
+        <a href="../new-design/NewGreenhouseDesign.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-on-sidebar/85" aria-hidden="true">add_box</span>
+          <span data-design-text-token="body-md">New Greenhouse Design</span>
+        </a>
+        <a href="../land-location/LandLocation.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-on-sidebar/85" aria-hidden="true">location_on</span>
+          <span data-design-text-token="body-md">Land &amp; Location</span>
+        </a>
+        <a href="../climate-analysis/ClimateAnalysis.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-on-sidebar/85" aria-hidden="true">thermostat</span>
+          <span data-design-text-token="body-md">Climate Analysis</span>
+        </a>
+        <a href="../greenhouse-structure/GreenhouseStructure.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-on-sidebar/85" aria-hidden="true">foundation</span>
+          <span data-design-text-token="body-md">Greenhouse Structure</span>
+        </a>
+        <a href="../fan-pad-cooling/FanPadCoolingSystem.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-on-sidebar/85" aria-hidden="true">air</span>
+          <span data-design-text-token="body-md">Fan-Pad Cooling System</span>
+        </a>
+        <a href="../visualization-2d-3d/Visualization2D3D.html" class="flex items-center gap-3 px-3 py-2.5 rounded bg-sidebar-active text-on-sidebar-active border-l-2 border-teal-accent font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-on-sidebar" aria-hidden="true">view_in_ar</span>
+          <span data-design-text-token="label-lg">2D &amp; 3D Visualization</span>
+        </a>
+        <a href="../engineering-calculations/EngineeringCalculations.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-on-sidebar/85" aria-hidden="true">calculate</span>
+          <span data-design-text-token="body-md">Engineering Calculations</span>
+        </a>
+        <a href="../cost-estimation/CostEstimation.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-on-sidebar/85" aria-hidden="true">payments</span>
+          <span data-design-text-token="body-md">Cost Estimation</span>
+        </a>
+        <a href="../design-history/DesignHistory.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-on-sidebar/85" aria-hidden="true">history</span>
+          <span data-design-text-token="body-md">Design History</span>
+        </a>
+        <a href="../reports-downloads/ReportsDownloads.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-on-sidebar/85" aria-hidden="true">description</span>
+          <span data-design-text-token="body-md">Reports &amp; Downloads</span>
+        </a>
+        <a href="../settings/Settings.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-on-sidebar/85" aria-hidden="true">settings</span>
+          <span data-design-text-token="body-md">Settings</span>
+        </a>
+      </nav>
+
+      <div class="px-5 py-4 border-t border-sidebar-border text-body-sm text-sidebar-muted">
+        <span data-design-text-token="body-sm">Standards: ASABE EP406 • NGMA</span>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 min-w-0 flex flex-col">
+      <header class="bg-surface-container-lowest border-b border-outline-variant px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">2D &amp; 3D Engineering Visualization</h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Interactive 3D structural model, 2D top blueprint, and side elevation with live airflow vectors</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="px-3 py-1.5 rounded-full bg-surface-container-low border border-outline-variant font-mono text-mono-sm text-on-surface-variant">SI Metric</span>
+          <a href="../new-design/NewGreenhouseDesign.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg shadow-sm hover:bg-secondary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_circle</span>
+            <span data-design-text-token="label-lg">Create New Design</span>
+          </a>
+        </div>
+      </header>
+
+      <div class="p-6 lg:p-8 max-w-[1440px] w-full mx-auto flex flex-col gap-6">
+        <!-- View Switcher Tabs -->
+        <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" class="flex flex-wrap items-center justify-between gap-4">
+          <div role="tablist" aria-label="Visualization modes" class="inline-flex items-center gap-1 p-1 rounded bg-surface-container-low border border-outline-variant">
+            <button role="tab" id="tab-3d" aria-selected="true" onclick="switchView(&#39;3d&#39;)" class="inline-flex items-center gap-2 px-4 py-2 rounded-sm bg-primary text-on-primary shadow-sm font-label text-label-lg">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">view_in_ar</span>
+              <span data-design-text-token="label-lg">3D Interactive View</span>
+            </button>
+            <button role="tab" id="tab-2d" aria-selected="false" onclick="switchView(&#39;2d&#39;)" class="inline-flex items-center gap-2 px-4 py-2 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-lg">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">grid_on</span>
+              <span data-design-text-token="label-lg">2D Top View</span>
+            </button>
+            <button role="tab" id="tab-elev" aria-selected="false" onclick="switchView(&#39;elev&#39;)" class="inline-flex items-center gap-2 px-4 py-2 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-lg">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">architecture</span>
+              <span data-design-text-token="label-lg">Side Elevation</span>
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="rotate3D(-15)" class="px-3 py-1.5 rounded bg-surface-container-lowest border border-outline-variant font-label text-label-md hover:bg-surface-container-low">Rotate -15°</button>
+            <button type="button" onclick="rotate3D(15)" class="px-3 py-1.5 rounded bg-surface-container-lowest border border-outline-variant font-label text-label-md hover:bg-surface-container-low">Rotate +15°</button>
+            <button type="button" onclick="zoom3D(0.12)" class="px-3 py-1.5 rounded bg-surface-container-lowest border border-outline-variant font-label text-label-md hover:bg-surface-container-low">Zoom +</button>
+            <button type="button" onclick="zoom3D(-0.12)" class="px-3 py-1.5 rounded bg-surface-container-lowest border border-outline-variant font-label text-label-md hover:bg-surface-container-low">Zoom -</button>
+            <button type="button" onclick="reset3D()" class="px-3 py-1.5 rounded bg-surface-container-lowest border border-outline-variant font-label text-label-md hover:bg-surface-container-low">Reset</button>
+          </div>
+        </div>
+
+        <!-- 3D View Panel -->
+        <section id="panel-3d" class="bg-sidebar border border-sidebar-border rounded-md p-4 shadow-sm relative overflow-hidden">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-sidebar-border text-on-sidebar">
+            <div class="font-mono text-mono-sm text-cyan-accent">3D CAD MODEL • 48.0m (L) × 32.0m (W) × 6.2m (RIDGE) • 4 BAYS</div>
+            <div class="flex items-center gap-4 text-label-sm">
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-teal-accent"></span>Cooling Pad Wall (30×1.8m)</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-tertiary"></span>8 Exhaust Fans (East)</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-cyan-accent"></span>Airflow Vectors</span>
+            </div>
+          </div>
+          <canvas id="gh3d" width="1120" height="480" class="w-full h-[460px] cursor-grab"></canvas>
+        </section>
+
+        <!-- 2D Top View Panel -->
+        <section id="panel-2d" class="hidden bg-sidebar border border-sidebar-border rounded-md p-6 shadow-sm">
+          <div class="flex items-center justify-between pb-3 mb-4 border-b border-sidebar-border text-on-sidebar">
+            <div class="font-mono text-mono-sm text-cyan-accent">2D TOP PLAN BLUEPRINT • 48.0 m × 32.0 m • 1,536 m²</div>
+            <div class="font-mono text-mono-sm text-sidebar-muted">Scale 1:250 • Walkway: 1.2 m central + 0.8 m bay aisles</div>
+          </div>
+          <svg viewBox="0 0 900 420" class="w-full h-[420px]">
+            <!-- Outer Greenhouse -->
+            <rect x="110" y="60" width="680" height="300" fill="#0E223D" stroke="#94A3B8" stroke-width="2"></rect>
+            <!-- 4 Bays horizontal dividers -->
+            <line x1="110" y1="135" x2="790" y2="135" stroke="#475569" stroke-dasharray="6 4"></line>
+            <line x1="110" y1="210" x2="790" y2="210" stroke="#475569" stroke-dasharray="6 4"></line>
+            <line x1="110" y1="285" x2="790" y2="285" stroke="#475569" stroke-dasharray="6 4"></line>
+            <!-- Cooling Pad Bank (West) -->
+            <rect x="98" y="75" width="12" height="270" fill="#14B8A6"></rect>
+            <text x="58" y="215" fill="#2DD4BF" font-size="11" font-family="Spline Sans Mono" transform="rotate(-90 58 215)">COOLING PAD (30.0m)</text>
+            <!-- Crop Growing Beds -->
+            <g fill="#00685F" fill-opacity="0.35" stroke="#14B8A6" stroke-width="1">
+              <rect x="150" y="74" width="580" height="46" rx="2"></rect>
+              <rect x="150" y="149" width="580" height="46" rx="2"></rect>
+              <rect x="150" y="224" width="580" height="46" rx="2"></rect>
+              <rect x="150" y="299" width="580" height="46" rx="2"></rect>
+            </g>
+            <!-- Central Pathway -->
+            <rect x="440" y="62" width="22" height="296" fill="#1E3352"></rect>
+            <text x="451" y="215" fill="#94A3B8" font-size="9" font-family="Spline Sans Mono" text-anchor="middle" transform="rotate(-90 451 215)">CENTRAL WALKWAY (1.5m)</text>
+            <!-- 8 Exhaust Fans (East) -->
+            <g fill="#D27956" stroke="#FFFFFF" stroke-width="1">
+              <rect x="790" y="78" width="14" height="22"></rect><rect x="790" y="108" width="14" height="22"></rect>
+              <rect x="790" y="153" width="14" height="22"></rect><rect x="790" y="183" width="14" height="22"></rect>
+              <rect x="790" y="228" width="14" height="22"></rect><rect x="790" y="258" width="14" height="22"></rect>
+              <rect x="790" y="303" width="14" height="22"></rect><rect x="790" y="333" width="14" height="22"></rect>
+            </g>
+            <text x="822" y="215" fill="#F2936E" font-size="11" font-family="Spline Sans Mono" transform="rotate(90 822 215)">8 EXHAUST FANS</text>
+            <!-- Airflow Arrows -->
+            <g stroke="#06B6D4" stroke-width="2" fill="none">
+              <line x1="130" y1="97" x2="770" y2="97" stroke-dasharray="8 6"></line>
+              <line x1="130" y1="172" x2="770" y2="172" stroke-dasharray="8 6"></line>
+              <line x1="130" y1="247" x2="770" y2="247" stroke-dasharray="8 6"></line>
+              <line x1="130" y1="322" x2="770" y2="322" stroke-dasharray="8 6"></line>
+            </g>
+            <!-- Dimensions -->
+            <line x1="110" y1="385" x2="790" y2="385" stroke="#CBD5E1"></line>
+            <text x="450" y="402" fill="#F1F5F9" font-size="12" font-family="Spline Sans Mono" text-anchor="middle">Length: 48.0 m (12 bays × 4.0 m column spacing)</text>
+          </svg>
+        </section>
+
+        <!-- Side Elevation Panel -->
+        <section id="panel-elev" class="hidden bg-sidebar border border-sidebar-border rounded-md p-6 shadow-sm">
+          <div class="flex items-center justify-between pb-3 mb-4 border-b border-sidebar-border text-on-sidebar">
+            <div class="font-mono text-mono-sm text-cyan-accent">SIDE ELEVATION • GUTTER 4.5 m • RIDGE 6.2 m</div>
+            <div class="font-mono text-mono-sm text-sidebar-muted">Pad Height: 1.8 m • Fan Centerline: 1.6 m</div>
+          </div>
+          <svg viewBox="0 0 900 340" class="w-full h-[340px]">
+            <!-- Ground Line -->
+            <line x1="50" y1="270" x2="850" y2="270" stroke="#64748B" stroke-width="2"></line>
+            <!-- Greenhouse Side Profile -->
+            <rect x="110" y="120" width="680" height="150" fill="#0E223D" fill-opacity="0.7" stroke="#94A3B8" stroke-width="2"></rect>
+            <!-- Gothic Roof Silhouette -->
+            <path d="M 110 120 Q 450 55 790 120" fill="#172945" fill-opacity="0.5" stroke="#2DD4BF" stroke-width="2"></path>
+            <!-- Vertical Columns every 4m -->
+            <g stroke="#475569" stroke-width="1.5">
+              <line x1="166" y1="120" x2="166" y2="270"></line><line x1="223" y1="120" x2="223" y2="270"></line>
+              <line x1="280" y1="120" x2="280" y2="270"></line><line x1="336" y1="120" x2="336" y2="270"></line>
+              <line x1="393" y1="120" x2="393" y2="270"></line><line x1="450" y1="120" x2="450" y2="270"></line>
+              <line x1="506" y1="120" x2="506" y2="270"></line><line x1="563" y1="120" x2="563" y2="270"></line>
+              <line x1="620" y1="120" x2="620" y2="270"></line><line x1="676" y1="120" x2="676" y2="270"></line>
+              <line x1="733" y1="120" x2="733" y2="270"></line>
+            </g>
+            <!-- Cooling Pad (Left) -->
+            <rect x="102" y="185" width="14" height="65" fill="#14B8A6"></rect>
+            <text x="90" y="222" fill="#2DD4BF" font-size="10" font-family="Spline Sans Mono" text-anchor="end">PAD 1.8m</text>
+            <!-- Exhaust Fan (Right) -->
+            <rect x="784" y="190" width="16" height="55" fill="#D27956"></rect>
+            <text x="810" y="222" fill="#F2936E" font-size="10" font-family="Spline Sans Mono">FAN 1.38m</text>
+            <!-- Airflow Arrow -->
+            <line x1="140" y1="218" x2="760" y2="218" stroke="#06B6D4" stroke-width="2.5" stroke-dasharray="10 6"></line>
+            <!-- Height Dimensions -->
+            <line x1="80" y1="120" x2="80" y2="270" stroke="#CBD5E1"></line>
+            <text x="72" y="195" fill="#F1F5F9" font-size="10" font-family="Spline Sans Mono" text-anchor="end">4.5m Gutter</text>
+            <line x1="450" y1="88" x2="450" y2="270" stroke="#2DD4BF" stroke-dasharray="4 3"></line>
+            <text x="456" y="106" fill="#2DD4BF" font-size="11" font-family="Spline Sans Mono">6.2m Ridge</text>
+          </svg>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function switchView(mode) {
+      ['3d', '2d', 'elev'].forEach(m => {
+        document.getElementById('panel-' + m).classList.toggle('hidden', m !== mode);
+        const tab = document.getElementById('tab-' + m);
+        tab.setAttribute('aria-selected', m === mode ? 'true' : 'false');
+        tab.className = m === mode
+          ? 'inline-flex items-center gap-2 px-4 py-2 rounded-sm bg-primary text-on-primary shadow-sm font-label text-label-lg'
+          : 'inline-flex items-center gap-2 px-4 py-2 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-lg';
+      });
+    }
+
+    // Interactive 3D Isometric/Perspective Renderer
+    const canvas = document.getElementById('gh3d');
+    const ctx = canvas.getContext('2d');
+    let yaw = -0.58, pitch = 0.36, zoom = 1.0, flowOffset = 0;
+
+    function project(x, y, z) {
+      const cy = Math.cos(yaw), sy = Math.sin(yaw);
+      const cp = Math.cos(pitch), sp = Math.sin(pitch);
+      const rx = x * cy - z * sy;
+      const rz = x * sy + z * cy;
+      const ry = y * cp - rz * sp;
+      const scale = 11.5 * zoom;
+      return [canvas.width / 2 + rx * scale, canvas.height / 2 + 30 - ry * scale];
+    }
+
+    function drawLine(a, b, color, width = 1, dash = []) {
+      const p1 = project(...a), p2 = project(...b);
+      ctx.beginPath();
+      ctx.setLineDash(dash);
+      ctx.strokeStyle = color;
+      ctx.lineWidth = width;
+      ctx.moveTo(p1[0], p1[1]);
+      ctx.lineTo(p2[0], p2[1]);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+
+    function drawPoly(pts, fill, stroke) {
+      ctx.beginPath();
+      pts.forEach((pt, i) => {
+        const p = project(...pt);
+        if (i === 0) ctx.moveTo(p[0], p[1]); else ctx.lineTo(p[0], p[1]);
+      });
+      ctx.closePath();
+      if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+      if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 1; ctx.stroke(); }
+    }
+
+    function render3D() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const L = 48, W = 32, H = 4.5, R = 6.2;
+      const x0 = -L / 2, x1 = L / 2, z0 = -W / 2, z1 = W / 2;
+
+      // Ground Pad
+      drawPoly([[x0 - 3, 0, z0 - 3], [x1 + 3, 0, z0 - 3], [x1 + 3, 0, z1 + 3], [x0 - 3, 0, z1 + 3]], '#112038', '#1E3352');
+
+      // Transparent Polyhouse Covering
+      drawPoly([[x0, 0, z0], [x1, 0, z0], [x1, H, z0], [x0, H, z0]], 'rgba(6, 182, 212, 0.08)', '#475569');
+      drawPoly([[x0, 0, z1], [x1, 0, z1], [x1, H, z1], [x0, H, z1]], 'rgba(6, 182, 212, 0.12)', '#64748B');
+
+      // 4 Bays along W (8m each)
+      for (let b = 0; b < 4; b++) {
+        const bz0 = z0 + b * 8, bz1 = bz0 + 8, bzm = (bz0 + bz1) / 2;
+        drawPoly([[x0, H, bz0], [x1, H, bz0], [x1, R, bzm], [x0, R, bzm]], 'rgba(20, 184, 166, 0.12)', '#334155');
+        drawPoly([[x0, R, bzm], [x1, R, bzm], [x1, H, bz1], [x0, H, bz1]], 'rgba(20, 184, 166, 0.08)', '#334155');
+        drawLine([x0, R, bzm], [x1, R, bzm], '#2DD4BF', 1.4);
+      }
+
+      // Structural Columns & Trusses every 8m
+      for (let x = x0; x <= x1; x += 8) {
+        for (let z = z0; z <= z1; z += 8) {
+          drawLine([x, 0, z], [x, H, z], '#94A3B8', 1.2);
+        }
+        for (let b = 0; b < 4; b++) {
+          const bz0 = z0 + b * 8, bz1 = bz0 + 8, bzm = (bz0 + bz1) / 2;
+          drawLine([x, H, bz0], [x, R, bzm], '#CBD5E1', 1);
+          drawLine([x, R, bzm], [x, H, bz1], '#CBD5E1', 1);
+        }
+      }
+
+      // Cooling Pad Bank (West End: x0)
+      drawPoly([[x0, 0.6, z0 + 1], [x0, 0.6, z1 - 1], [x0, 2.4, z1 - 1], [x0, 2.4, z0 + 1]], 'rgba(20, 184, 166, 0.65)', '#2DD4BF');
+
+      // 8 Exhaust Fans (East End: x1)
+      for (let b = 0; b < 4; b++) {
+        const bz0 = z0 + b * 8;
+        [bz0 + 2, bz0 + 5.5].forEach(fz => {
+          drawPoly([[x1, 0.8, fz - 0.7], [x1, 0.8, fz + 0.7], [x1, 2.2, fz + 0.7], [x1, 2.2, fz - 0.7]], 'rgba(210, 121, 86, 0.85)', '#FFFFFF');
+        });
+      }
+
+      // Animated Airflow Arrows
+      for (let b = 0; b < 4; b++) {
+        const fz = z0 + b * 8 + 4;
+        for (let k = 0; k < 4; k++) {
+          const ax = x0 + 3 + ((k * 11 + flowOffset) % (L - 6));
+          drawLine([ax, 1.8, fz], [ax + 4, 1.8, fz], '#06B6D4', 2.2);
+        }
+      }
+
+      // Measurement Labels
+      ctx.fillStyle = '#F1F5F9';
+      ctx.font = '12px "Spline Sans Mono"';
+      const pL = project(0, 0, z1 + 4.5);
+      ctx.fillText('L = 48.0 m', pL[0] - 30, pL[1]);
+      const pW = project(x1 + 4.5, 0, 0);
+      ctx.fillText('W = 32.0 m', pW[0], pW[1]);
+      const pH = project(x0 - 2, R + 1, 0);
+      ctx.fillText('H = 6.2 m', pH[0] - 50, pH[1]);
+    }
+
+    function animate() {
+      flowOffset = (flowOffset + 0.25) % 44;
+      render3D();
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    function rotate3D(deg) { yaw += deg * Math.PI / 180; }
+    function zoom3D(delta) { zoom = Math.max(0.6, Math.min(1.6, zoom + delta)); }
+    function reset3D() { yaw = -0.58; pitch = 0.36; zoom = 1.0; }
+  </script>
+
+
+</body></html>

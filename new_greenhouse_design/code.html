@@ -1,0 +1,514 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Greenhouse Design — Greenhouse Designer Smart DSS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#14243A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E6F4F3',
+        'on-primary-container': '#14243A',
+        'secondary': '#263B53',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EBF1F6',
+        'on-secondary-container': '#1C2938',
+        'tertiary': '#924628',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFEDE7',
+        'on-tertiary-container': '#370E00',
+        'sidebar': '#14243A',
+        'on-sidebar': '#FFFFFF',
+        'sidebar-hover': '#263B53',
+        'sidebar-active': '#1B3B4B',
+        'on-sidebar-active': '#FFFFFF',
+        'sidebar-muted': '#CBD5E1',
+        'sidebar-border': '#263B53',
+        'background': '#F4F6F9',
+        'on-background': '#1C2938',
+        'surface': '#F4F6F9',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F8FAFC',
+        'surface-container': '#EEF2F6',
+        'surface-container-high': '#E3E8EF',
+        'on-surface': '#1C2938',
+        'on-surface-variant': '#5A677D',
+        'outline': '#5A677D',
+        'outline-variant': '#E3E8EF',
+        'success': '#047857',
+        'on-success': '#FFFFFF',
+        'success-container': '#D1FAE5',
+        'on-success-container': '#064E3B',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'cyan-accent': '#2DD4BF',
+        'teal-accent': '#159B91',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Mobile Header -->
+    <div class="lg:hidden bg-sidebar text-on-sidebar px-4 py-3 flex items-center justify-between border-b border-sidebar-border">
+      <div class="flex items-center gap-2.5">
+        <span class="w-8 h-8 rounded bg-sidebar-active border border-teal-accent/50 flex items-center justify-center text-teal-accent">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">architecture</span>
+        </span>
+        <div>
+          <div class="font-headline text-title-md text-on-sidebar leading-tight">Greenhouse Designer</div>
+          <div class="font-label text-label-sm text-teal-accent">Smart DSS</div>
+        </div>
+      </div>
+      <button type="button" onclick="document.getElementById(&#39;sidebar-nav&#39;).classList.toggle(&#39;hidden&#39;)" aria-label="Toggle navigation" class="p-2 rounded hover:bg-sidebar-hover text-on-sidebar">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+      </button>
+    </div>
+
+    <!-- Dark Navy Left Sidebar -->
+    <aside id="sidebar-nav" class="hidden lg:flex lg:flex-col w-full lg:w-[260px] bg-sidebar text-on-sidebar border-r border-sidebar-border shrink-0 min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="px-5 py-5 border-b border-sidebar-border flex items-center gap-3">
+        <div class="w-9 h-9 rounded bg-sidebar-active border border-teal-accent/50 flex items-center justify-center text-teal-accent shrink-0">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">architecture</span>
+        </div>
+        <div>
+          <div data-design-text-token="title-lg" class="font-headline text-title-lg text-on-sidebar leading-tight">Greenhouse Designer</div>
+          <div data-design-text-token="label-sm" class="font-label text-label-sm text-teal-accent">Smart DSS v2.4</div>
+        </div>
+      </div>
+
+      <div class="mx-4 mt-4 p-3 rounded bg-sidebar-hover border border-sidebar-border">
+        <div data-design-text-token="label-sm" class="font-label text-label-sm text-sidebar-muted">Active Project</div>
+        <div data-design-text-token="label-md" class="font-label text-label-md text-on-sidebar truncate mt-0.5">Nashik Hydroponic Tomato</div>
+        <div data-design-text-token="mono-sm" class="font-mono text-mono-sm text-cyan-accent mt-1 tabular-nums">20.01°N, 73.79°E • 48×32 m</div>
+      </div>
+
+      <nav class="flex-1 px-3 py-4 flex flex-col gap-1.5" aria-label="Primary Navigation">
+        <a href="../dashboard/Dashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-on-sidebar/85" aria-hidden="true">dashboard</span>
+          <span data-design-text-token="body-md">Dashboard</span>
+        </a>
+        <a href="../new-design/NewGreenhouseDesign.html" class="flex items-center gap-3 px-3 py-2.5 rounded bg-sidebar-active text-on-sidebar-active border-l-2 border-teal-accent font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-on-sidebar" aria-hidden="true">add_box</span>
+          <span data-design-text-token="label-lg">New Greenhouse Design</span>
+        </a>
+        <a href="../land-location/LandLocation.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-on-sidebar/85" aria-hidden="true">location_on</span>
+          <span data-design-text-token="body-md">Land &amp; Location</span>
+        </a>
+        <a href="../climate-analysis/ClimateAnalysis.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-on-sidebar/85" aria-hidden="true">thermostat</span>
+          <span data-design-text-token="body-md">Climate Analysis</span>
+        </a>
+        <a href="../greenhouse-structure/GreenhouseStructure.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-on-sidebar/85" aria-hidden="true">foundation</span>
+          <span data-design-text-token="body-md">Greenhouse Structure</span>
+        </a>
+        <a href="../fan-pad-cooling/FanPadCoolingSystem.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-on-sidebar/85" aria-hidden="true">air</span>
+          <span data-design-text-token="body-md">Fan-Pad Cooling System</span>
+        </a>
+        <a href="../visualization-2d-3d/Visualization2D3D.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-on-sidebar/85" aria-hidden="true">view_in_ar</span>
+          <span data-design-text-token="body-md">2D &amp; 3D Visualization</span>
+        </a>
+        <a href="../engineering-calculations/EngineeringCalculations.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-on-sidebar/85" aria-hidden="true">calculate</span>
+          <span data-design-text-token="body-md">Engineering Calculations</span>
+        </a>
+        <a href="../cost-estimation/CostEstimation.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-on-sidebar/85" aria-hidden="true">payments</span>
+          <span data-design-text-token="body-md">Cost Estimation</span>
+        </a>
+        <a href="../design-history/DesignHistory.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-on-sidebar/85" aria-hidden="true">history</span>
+          <span data-design-text-token="body-md">Design History</span>
+        </a>
+        <a href="../reports-downloads/ReportsDownloads.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-on-sidebar/85" aria-hidden="true">description</span>
+          <span data-design-text-token="body-md">Reports &amp; Downloads</span>
+        </a>
+        <a href="../settings/Settings.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-on-sidebar/85" aria-hidden="true">settings</span>
+          <span data-design-text-token="body-md">Settings</span>
+        </a>
+      </nav>
+
+      <div class="px-5 py-4 border-t border-sidebar-border text-body-sm text-sidebar-muted">
+        <span data-design-text-token="body-sm">Standards: ASABE EP406 • NGMA</span>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 min-w-0 flex flex-col">
+      <header class="bg-surface-container-lowest border-b border-outline-variant px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">New Greenhouse Design Wizard</h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">5-step AI Decision Support intake for structure sizing &amp; fan-pad cooling</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="px-3 py-1.5 rounded-full bg-surface-container-low border border-outline-variant font-mono text-mono-sm text-on-surface-variant">SI Metric</span>
+          <a href="../new-design/NewGreenhouseDesign.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg shadow-sm hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-accent transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_circle</span>
+            <span data-design-text-token="label-lg">Create New Design</span>
+          </a>
+        </div>
+      </header>
+
+      <div class="p-6 lg:p-8 max-w-[1440px] w-full mx-auto flex flex-col gap-6">
+        <!-- Stepper Progress Bar -->
+        <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-5 shadow-sm">
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+            <button type="button" onclick="setStep(1)" id="step-btn-1" class="step-tab flex items-center gap-2.5 p-2.5 rounded border border-primary bg-primary-container/50 text-left">
+              <span class="w-7 h-7 rounded-full bg-primary text-on-primary font-mono text-mono-sm flex items-center justify-center shrink-0">1</span>
+              <span class="font-label text-label-md text-on-surface">Project Details</span>
+            </button>
+            <button type="button" onclick="setStep(2)" id="step-btn-2" class="step-tab flex items-center gap-2.5 p-2.5 rounded border border-outline-variant bg-surface-container-low text-left">
+              <span class="w-7 h-7 rounded-full bg-surface-container text-on-surface-variant font-mono text-mono-sm flex items-center justify-center shrink-0">2</span>
+              <span class="font-label text-label-md text-on-surface-variant">Location</span>
+            </button>
+            <button type="button" onclick="setStep(3)" id="step-btn-3" class="step-tab flex items-center gap-2.5 p-2.5 rounded border border-outline-variant bg-surface-container-low text-left">
+              <span class="w-7 h-7 rounded-full bg-surface-container text-on-surface-variant font-mono text-mono-sm flex items-center justify-center shrink-0">3</span>
+              <span class="font-label text-label-md text-on-surface-variant">Land Size</span>
+            </button>
+            <button type="button" onclick="setStep(4)" id="step-btn-4" class="step-tab flex items-center gap-2.5 p-2.5 rounded border border-outline-variant bg-surface-container-low text-left">
+              <span class="w-7 h-7 rounded-full bg-surface-container text-on-surface-variant font-mono text-mono-sm flex items-center justify-center shrink-0">4</span>
+              <span class="font-label text-label-md text-on-surface-variant">Climate</span>
+            </button>
+            <button type="button" onclick="setStep(5)" id="step-btn-5" class="step-tab flex items-center gap-2.5 p-2.5 rounded border border-outline-variant bg-surface-container-low text-left">
+              <span class="w-7 h-7 rounded-full bg-surface-container text-on-surface-variant font-mono text-mono-sm flex items-center justify-center shrink-0">5</span>
+              <span class="font-label text-label-md text-on-surface-variant">Crop Specs</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Main Form + Live Summary Grid -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+          <div class="xl:col-span-8 bg-surface-container-lowest border border-outline-variant rounded-md p-6 shadow-sm flex flex-col gap-6">
+            <!-- Step 1 -->
+            <div id="step-panel-1" class="step-panel flex flex-col gap-5">
+              <div>
+                <h2 class="font-headline text-headline-sm text-on-surface">Step 1 — Project Details</h2>
+                <p class="font-body text-body-sm text-on-surface-variant">Identify the grower, facility name, and primary commercial crop.</p>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-md text-on-surface">Project Name</span>
+                  <input type="text" value="Nashik Hydroponic Tomato Polyhouse" class="rounded border border-outline-variant bg-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+                </label>
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-md text-on-surface">Farmer / Organization Name</span>
+                  <input type="text" value="Sahyadri Precision Agro Farms LLP" class="rounded border border-outline-variant bg-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+                </label>
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-md text-on-surface">Primary Crop Type</span>
+                  <select class="rounded border border-outline-variant bg-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+                    <option selected>Indeterminate Vine Tomato</option>
+                    <option>Colored Bell Pepper (Capsicum)</option>
+                    <option>English Cucumber</option>
+                    <option>Hydroponic Butterhead Lettuce</option>
+                    <option>Cut Roses (Floriculture)</option>
+                  </select>
+                </label>
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-md text-on-surface">Target Facility Class</span>
+                  <select class="rounded border border-outline-variant bg-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+                    <option selected>Commercial Fan-Pad Multi-Span</option>
+                    <option>Research / Academic Controlled</option>
+                    <option>Naturally Ventilated Nursery</option>
+                  </select>
+                </label>
+              </div>
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface">Project Description</span>
+                <textarea rows="3" class="rounded border border-outline-variant bg-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">Year-round coco-peat hydroponic tomato production facility requiring active summer evaporative cooling to maintain canopy temperature below 27.0 °C.</textarea>
+              </label>
+            </div>
+
+            <!-- Step 2 -->
+            <div id="step-panel-2" class="step-panel hidden flex flex-col gap-5">
+              <div>
+                <h2 class="font-headline text-headline-sm text-on-surface">Step 2 — Location &amp; Coordinates</h2>
+                <p class="font-body text-body-sm text-on-surface-variant">Select geographical coordinates to derive solar angle, elevation, and psychrometric baseline.</p>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-md text-on-surface">Latitude (°N/S)</span>
+                  <input type="text" value="20.0063" class="rounded border border-outline-variant bg-surface-container-lowest px-3.5 py-2.5 font-mono text-mono-md text-on-surface">
+                </label>
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-md text-on-surface">Longitude (°E/W)</span>
+                  <input type="text" value="73.7897" class="rounded border border-outline-variant bg-surface-container-lowest px-3.5 py-2.5 font-mono text-mono-md text-on-surface">
+                </label>
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-md text-on-surface">Location Name</span>
+                  <input type="text" value="Nashik, Maharashtra" class="rounded border border-outline-variant bg-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-on-surface">
+                </label>
+              </div>
+              <div class="rounded-md bg-sidebar p-4 border border-sidebar-border text-on-sidebar flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <span class="material-symbols-outlined text-cyan-accent text-[24px]" aria-hidden="true">my_location</span>
+                  <div>
+                    <div class="font-label text-label-md">Interactive Map Pin Locked</div>
+                    <div class="font-mono text-mono-sm text-teal-accent">20.0063° N, 73.7897° E • Elevation 584 m ASL</div>
+                  </div>
+                </div>
+                <a href="../land-location/LandLocation.html" class="px-3 py-1.5 rounded bg-sidebar-active text-on-sidebar-active font-label text-label-md">Open Map View</a>
+              </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div id="step-panel-3" class="step-panel hidden flex flex-col gap-5">
+              <div>
+                <h2 class="font-headline text-headline-sm text-on-surface">Step 3 — Land Measurements</h2>
+                <p class="font-body text-body-sm text-on-surface-variant">Enter site dimensions; total area and acres update live.</p>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-md text-on-surface">Land Length (m)</span>
+                  <input id="wiz-len" type="number" value="60" oninput="updateArea()" class="rounded border border-outline-variant bg-surface-container-lowest px-3.5 py-2.5 font-mono text-mono-md text-on-surface">
+                </label>
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-md text-on-surface">Land Width (m)</span>
+                  <input id="wiz-wid" type="number" value="40" oninput="updateArea()" class="rounded border border-outline-variant bg-surface-container-lowest px-3.5 py-2.5 font-mono text-mono-md text-on-surface">
+                </label>
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-md text-on-surface">Available Height (m)</span>
+                  <input type="number" value="7.0" step="0.5" class="rounded border border-outline-variant bg-surface-container-lowest px-3.5 py-2.5 font-mono text-mono-md text-on-surface">
+                </label>
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-md text-on-surface">Land Orientation</span>
+                  <select class="rounded border border-outline-variant bg-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-on-surface">
+                    <option selected>East–West Ridge</option>
+                    <option>North–South Ridge</option>
+                  </select>
+                </label>
+                <label class="flex flex-col gap-1.5 md:col-span-2">
+                  <span class="font-label text-label-md text-on-surface">Available Construction Area (m²)</span>
+                  <input type="number" value="2160" class="rounded border border-outline-variant bg-surface-container-lowest px-3.5 py-2.5 font-mono text-mono-md text-on-surface">
+                </label>
+              </div>
+            </div>
+
+            <!-- Step 4 -->
+            <div id="step-panel-4" class="step-panel hidden flex flex-col gap-5">
+              <div>
+                <h2 class="font-headline text-headline-sm text-on-surface">Step 4 — Climate Conditions</h2>
+                <p class="font-body text-body-sm text-on-surface-variant">Peak ambient design day and target internal microclimate limits.</p>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-md text-on-surface">Outside Temp (°C)</span>
+                  <input type="number" value="38.5" step="0.1" class="rounded border border-outline-variant bg-surface-container-lowest px-3.5 py-2.5 font-mono text-mono-md text-on-surface">
+                </label>
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-md text-on-surface">Relative Humidity (%)</span>
+                  <input type="number" value="32" class="rounded border border-outline-variant bg-surface-container-lowest px-3.5 py-2.5 font-mono text-mono-md text-on-surface">
+                </label>
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-md text-on-surface">Wind Speed (m/s)</span>
+                  <input type="number" value="2.8" step="0.1" class="rounded border border-outline-variant bg-surface-container-lowest px-3.5 py-2.5 font-mono text-mono-md text-on-surface">
+                </label>
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-md text-on-surface">Desired Inside Temp (°C)</span>
+                  <input type="number" value="27.0" step="0.5" class="rounded border border-outline-variant bg-surface-container-lowest px-3.5 py-2.5 font-mono text-mono-md text-on-surface">
+                </label>
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-md text-on-surface">Max Inside RH (%)</span>
+                  <input type="number" value="75" class="rounded border border-outline-variant bg-surface-container-lowest px-3.5 py-2.5 font-mono text-mono-md text-on-surface">
+                </label>
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-md text-on-surface">Solar Radiation (W/m²)</span>
+                  <input type="number" value="840" class="rounded border border-outline-variant bg-surface-container-lowest px-3.5 py-2.5 font-mono text-mono-md text-on-surface">
+                </label>
+              </div>
+            </div>
+
+            <!-- Step 5 -->
+            <div id="step-panel-5" class="step-panel hidden flex flex-col gap-5">
+              <div>
+                <h2 class="font-headline text-headline-sm text-on-surface">Step 5 — Crop Requirements</h2>
+                <p class="font-body text-body-sm text-on-surface-variant">Biological thresholds used by the AI DSS to validate thermal &amp; VPD bounds.</p>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-md text-on-surface">Crop Selection</span>
+                  <select class="rounded border border-outline-variant bg-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-on-surface">
+                    <option selected>Tomato (Solanum lycopersicum)</option>
+                    <option>Bell Pepper (Capsicum annuum)</option>
+                    <option>Cucumber (Cucumis sativus)</option>
+                  </select>
+                </label>
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-md text-on-surface">Crop Growth Stage</span>
+                  <select class="rounded border border-outline-variant bg-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-on-surface">
+                    <option selected>Flowering &amp; Fruit Set</option>
+                    <option>Vegetative Growth</option>
+                    <option>Ripening &amp; Harvest</option>
+                  </select>
+                </label>
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-md text-on-surface">Required Temperature Range (°C)</span>
+                  <input type="text" value="21.0 – 27.0 °C" class="rounded border border-outline-variant bg-surface-container-lowest px-3.5 py-2.5 font-mono text-mono-md text-on-surface">
+                </label>
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-md text-on-surface">Required Humidity Range (%)</span>
+                  <input type="text" value="60 – 75 %" class="rounded border border-outline-variant bg-surface-container-lowest px-3.5 py-2.5 font-mono text-mono-md text-on-surface">
+                </label>
+                <label class="flex flex-col gap-1.5 md:col-span-2">
+                  <span class="font-label text-label-md text-on-surface">Growing Season</span>
+                  <select class="rounded border border-outline-variant bg-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-on-surface">
+                    <option selected>Year-Round (Including Peak Summer Cooling)</option>
+                    <option>Kharif / Monsoon</option>
+                    <option>Rabi / Winter</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+
+            <!-- Wizard Footer Controls -->
+            <div class="pt-4 border-t border-outline-variant flex items-center justify-between">
+              <button type="button" onclick="prevStep()" class="px-4 py-2 rounded border border-outline-variant text-on-surface font-label text-label-lg hover:bg-surface-container-low">Previous Step</button>
+              <div class="flex items-center gap-3">
+                <button type="button" onclick="nextStep()" id="next-btn" class="px-4 py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-secondary">Next Step</button>
+                <a href="../greenhouse-structure/GreenhouseStructure.html" class="px-4 py-2 rounded bg-secondary text-on-secondary font-label text-label-lg hover:bg-primary">Generate DSS Design</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Land & DSS Summary Panel -->
+          <aside class="xl:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-md p-6 shadow-sm flex flex-col gap-4">
+            <h3 class="font-headline text-headline-sm text-on-surface">Live Engineering Summary</h3>
+            <div class="p-4 rounded bg-surface-container-low border border-outline-variant flex flex-col gap-2">
+              <div class="flex justify-between">
+                <span class="font-body text-body-sm text-on-surface-variant">Total Land Area</span>
+                <span id="live-sqm" class="font-mono text-mono-md text-on-surface tabular-nums">2,400 m²</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="font-body text-body-sm text-on-surface-variant">Total Acres</span>
+                <span id="live-acres" class="font-mono text-mono-md text-primary tabular-nums">0.593 ac</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="font-body text-body-sm text-on-surface-variant">Suggested Structure</span>
+                <span class="font-mono text-mono-sm text-on-surface">48 m × 32 m</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="font-body text-body-sm text-on-surface-variant">Cooling Mode</span>
+                <span class="font-label text-label-md text-primary">Fan-Pad Active</span>
+              </div>
+            </div>
+            <div class="p-4 rounded bg-primary-container/50 border border-primary/20">
+              <div class="font-label text-label-md text-on-primary-container mb-1">AI DSS Pre-Check</div>
+              <p class="font-body text-body-sm text-on-primary-container">
+                At 38.5 °C / 32% RH ambient, wet-bulb depression is 14.1 °C. Evaporative cooling will reduce inside air to 26.9 °C, satisfying Tomato flowering bounds.
+              </p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    let currentStep = 1;
+    function setStep(s) {
+      currentStep = s;
+      document.querySelectorAll('.step-panel').forEach((p, idx) => {
+        p.classList.toggle('hidden', idx + 1 !== s);
+      });
+      document.querySelectorAll('.step-tab').forEach((b, idx) => {
+        const active = idx + 1 === s;
+        b.className = active
+          ? 'step-tab flex items-center gap-2.5 p-2.5 rounded border border-primary bg-primary-container/50 text-left'
+          : 'step-tab flex items-center gap-2.5 p-2.5 rounded border border-outline-variant bg-surface-container-low text-left';
+      });
+    }
+    function nextStep() { if (currentStep < 5) setStep(currentStep + 1); }
+    function prevStep() { if (currentStep > 1) setStep(currentStep - 1); }
+    function updateArea() {
+      const l = parseFloat(document.getElementById('wiz-len').value) || 0;
+      const w = parseFloat(document.getElementById('wiz-wid').value) || 0;
+      const sqm = l * w;
+      const acres = sqm / 4046.856;
+      document.getElementById('live-sqm').textContent = sqm.toLocaleString() + ' m²';
+      document.getElementById('live-acres').textContent = acres.toFixed(3) + ' ac';
+    }
+  </script>
+
+
+</body></html>
